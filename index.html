@@ -2,161 +2,169 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>
+/* ===== MAĞAZA ADRESLERİ: bağlantı gelince tırnakların içine yaz ===== */
+var GOOGLE_PLAY = "";
+var APP_STORE   = "";
+/* ==================================================================== */
+
+/* Eski gizlilik bağlantıları (/#veri-silme gibi) yeni sayfaya gider */
+if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("gizlilik/" + location.hash);
+
+/* Dil: ?lang=tr|en, yoksa tarayıcının dili */
+(function () {
+  var m = /[?&]lang=(tr|en)\b/.exec(location.search);
+  var d = (navigator.languages && navigator.languages[0]) || navigator.language || "tr";
+  document.documentElement.lang = m ? m[1] : (/^tr\b/i.test(d) ? "tr" : "en");
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iAmRider Gizlilik Politikası / Privacy Policy</title>
-<style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#1b1d21;--soft:#5b616b;--line:#d9dce1;--link:#0b57c2}
-@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8eaed;--soft:#a5abb5;--line:#343942;--link:#8ab8ff}}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 4rem}
-h1{font-size:1.75rem;line-height:1.25;margin:0 0 .25rem}
-h2{font-size:1.2rem;margin:2rem 0 .5rem}
-p,ul{margin:.5rem 0}
-li{margin:.4rem 0}
-a{color:var(--link);overflow-wrap:anywhere}
-.soft{color:var(--soft)}
-nav{padding-bottom:1.25rem;margin-bottom:2rem;border-bottom:1px solid var(--line)}
-nav a{display:inline-block;padding:.4rem 1rem .4rem 0}
-article+article{margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--line)}
-</style>
+<title>iAmRider: Motosiklet yarış oyunu</title>
+<meta name="description" content="Telefonlar için motosiklet yarış oyunu. A motorcycle racing game for phones.">
+<meta name="theme-color" content="#0f1119">
+<link rel="canonical" href="https://iamridergame.com/">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iAmRider">
+<meta property="og:title" content="iAmRider: Motosiklet yarış oyunu">
+<meta property="og:description" content="Telefonlar için motosiklet yarış oyunu: beş GP pisti, 14 motor, First person view.">
+<meta property="og:url" content="https://iamridergame.com/">
+<meta property="og:image" content="https://iamridergame.com/img/paylasim.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/barlow-dar.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+
+<header class="ust">
+  <a class="marka" href="./"><img src="img/simge-192.png" width="40" height="40" alt=""><span>iAm<b>Rider</b></span></a>
+  <div class="dil" role="group" aria-label="Dil / Language">
+    <button type="button" data-dil="tr">TR</button>
+    <button type="button" data-dil="en">EN</button>
+  </div>
+</header>
+
 <main>
-<nav><a href="#tr">Türkçe</a><a href="#en">English</a><a href="#veri-silme">Veri silme</a><a href="#delete-data">Delete your data</a></nav>
+<section class="giris">
+  <img class="giris-resim" src="img/viraj-960.webp" srcset="img/viraj-960.webp 960w, img/viraj-1600.webp 1600w" sizes="(min-width:52rem) 64vw, 100vw" width="1600" height="900" fetchpriority="high" alt="iAmRider: sarı yarış motoru virajda yatarken / yellow race bike leaning into a corner">
+  <div class="giris-yazi">
+    <h1 lang="tr">Motosiklet<br>yarış <em>oyunu</em></h1>
+    <h1 lang="en">Motorcycle<br>racing <em>game</em></h1>
+    <p lang="tr">Telefonlar için. <span lang="en-US">First person view</span> ya da arkadan kamerayla oynanır.</p>
+    <p lang="en">Made for phones. Play in first person view or with the chase camera.</p>
+    <div class="magazalar">
+      <a class="magaza" data-magaza="play" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><strong>Google Play</strong></a>
+      <a class="magaza" data-magaza="apple" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><strong>App Store</strong></a>
+    </div>
+  </div>
+</section>
 
-<article id="tr" lang="tr">
-<h1>iAmRider Gizlilik Politikası</h1>
-<p class="soft">Yürürlük tarihi: 25 Aralık 2026</p>
-<p>Bu politika, elveargames ("biz") tarafından geliştirilen <strong>iAmRider</strong> mobil oyununun hangi verileri neden işlediğini, kimlerle paylaştığını ve nasıl silebileceğinizi açıklar.</p>
+<section class="bolum ikili">
+  <div>
+    <h2 lang="tr">Yarış</h2>
+    <h2 lang="en">Racing</h2>
+    <ul class="liste" lang="tr">
+      <li><b>Beş GP pisti</b><span>Çöl GP, Vadi GP, Rüzgar GP, Hız GP ve Gece GP.</span></li>
+      <li><b>Yarış Yolu</b><span>Kariyer modu. Ödül ve yeni motor kazanılır.</span></li>
+      <li><b>Hızlı yarış ve şampiyona</b><span>Dört zorluk seviyesi.</span></li>
+    </ul>
+    <ul class="liste" lang="en">
+      <li><b>Five GP tracks</b><span>Desert GP, Valley GP, Wind GP, Speed GP and Night GP.</span></li>
+      <li><b>Race Road</b><span>Career mode with rewards and new bikes.</span></li>
+      <li><b>Quick race and championship</b><span>Four difficulty levels.</span></li>
+    </ul>
+  </div>
+  <div class="mozaik">
+    <img class="genis" src="img/yan-yana-720.webp" srcset="img/yan-yana-720.webp 720w, img/yan-yana-1280.webp 1280w" sizes="(min-width:52rem) 58vw, 100vw" width="1280" height="720" loading="lazy" alt="İki motor yan yana / Two bikes side by side">
+    <img src="img/gece-720.webp" srcset="img/gece-720.webp 720w, img/gece-1280.webp 1280w" sizes="(min-width:52rem) 29vw, 50vw" width="1280" height="720" loading="lazy" alt="Gece pistinde viraj / Cornering at night">
+    <img src="img/arka-720.webp" srcset="img/arka-720.webp 720w, img/arka-1280.webp 1280w" sizes="(min-width:52rem) 29vw, 50vw" width="1280" height="720" loading="lazy" alt="Rakiplerin peşinde / Chasing the pack">
+  </div>
+</section>
 
-<h2>Kısaca</h2>
-<ul>
-<li>Oyun gerçek adınızı, e-posta adresinizi, telefon numaranızı, GPS konumunuzu, rehberinizi veya reklam kimliğinizi istemez.</li>
-<li>Oyunda reklam ve gerçek parayla satın alma yoktur. Verilerinizi satmayız.</li>
-<li>İlerlemenizi saklamak, çevrimiçi yarışları kurmak ve çökmeleri düzeltmek için aşağıdaki veriler işlenir.</li>
-</ul>
+<div class="kokpit">
+<section class="bolum">
+  <div class="kokpit-baslik">
+    <h2 lang="tr"><span lang="en-US">First person view</span></h2>
+    <h2 lang="en">First person view</h2>
+    <p lang="tr">Her motorun gösterge ekranı ayrıdır. Arcade veya Gerçekçi sürüş seçilebilir, çekiş kontrolü ve sürüş yardımları ayarlanabilir. Motor sesleri gerçek motorlardan kaydedilmiştir.</p>
+    <p lang="en">Each bike has its own dashboard. Arcade or Realistic handling, with adjustable traction control and riding aids. Engine sounds are recorded from real motorcycles.</p>
+  </div>
+  <img class="kokpit-buyuk" src="img/fpv-duz-960.webp" srcset="img/fpv-duz-960.webp 960w, img/fpv-duz-1600.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" alt="First person view ve gösterge ekranı / First person view with live dashboard">
+  <div class="kokpit-iki">
+    <img src="img/fpv-bavaro-720.webp" srcset="img/fpv-bavaro-720.webp 720w, img/fpv-bavaro-1052.webp 1052w" sizes="50vw" width="1052" height="592" loading="lazy" alt="Hızlanırken First person view / First person view at speed">
+    <img src="img/fpv-viraj-720.webp" srcset="img/fpv-viraj-720.webp 720w, img/fpv-viraj-1280.webp 1280w" sizes="50vw" width="1280" height="720" loading="lazy" alt="First person view ile viraj / A corner in first person view">
+  </div>
+</section>
+</div>
 
-<h2>İşlediğimiz veriler</h2>
-<ul>
-<li><strong>Oyuncu kimliği:</strong> Bulut kaydı ve çevrimiçi yarış için Unity rastgele bir oyuncu kimliği oluşturur. Kayıt formu, e-posta veya parola yoktur.</li>
-<li><strong>Bulut kaydı:</strong> Oyun parası, motorlar, parçalar, görünüm seçimleri, kariyer ilerlemesi, tulumun arkasına yazdığınız ad ve numara, telefonunuzun modeli, oyun sürümü ve kayıt zamanı. Bulut kaydı açık gelir; Ayarlar bölümünden kapatabilirsiniz.</li>
-<li><strong>Çevrimiçi yarış:</strong> Çevrimiçi moda girerseniz seçtiğiniz sürücü adı, tulumdaki ad ve numara, motorunuz ve görünümünüz, yarıştaki konumunuz ve hızınız ve yarış sonucunuz odadaki oyunculara iletilir. Oda açarsanız sürücü adınız oda listesinde de görünür. Bu alanlara gerçek adınızı yazmamanızı öneririz.</li>
-<li><strong>Çökme ve hata raporları:</strong> Cihaz modeli, işletim sistemi sürümü, hata kaydı, performans bilgisi ve oyunun o kurulumuna ait rastgele bir kimlik.</li>
-<li><strong>Bağlantı verileri:</strong> Oyun sunuculara bağlandığında IP adresiniz işlenir. IP adresinden yaklaşık bölge anlaşılabilir.</li>
-</ul>
+<section class="bolum ikili ters">
+  <div>
+    <h2 lang="tr">Garaj</h2>
+    <h2 lang="en">Garage</h2>
+    <ul class="liste" lang="tr">
+      <li><b>14 motor</b><span>Süperspor ve naked.</span></li>
+      <li><b>Modifiye</b><span>Renk, jant, lastik, egzoz, ön cam, far, kaplama.</span></li>
+      <li><b>Sürücü</b><span>Tulum, kask, bot ve 14 renk eldiven.</span></li>
+      <li><b>Dyno</b><span>Motor gücü ölçümü.</span></li>
+    </ul>
+    <ul class="liste" lang="en">
+      <li><b>14 bikes</b><span>Superbikes and naked bikes.</span></li>
+      <li><b>Customisation</b><span>Paint, rims, tyres, exhaust, windscreen, headlight, livery.</span></li>
+      <li><b>Rider</b><span>Suit, helmet, boots and gloves in 14 colours.</span></li>
+      <li><b>Dyno</b><span>Power measurement.</span></li>
+    </ul>
+  </div>
+  <div class="mozaik">
+    <img class="genis genis-resim" src="img/garaj-800.webp" srcset="img/garaj-800.webp 800w, img/garaj-1440.webp 1440w" sizes="(min-width:52rem) 58vw, 100vw" width="1440" height="663" loading="lazy" alt="Garaj ve motor seçimi / Garage and bike selection">
+    <img src="img/kask-720.webp" srcset="img/kask-720.webp 720w, img/kask-1280.webp 1280w" sizes="(min-width:52rem) 29vw, 50vw" width="1280" height="720" loading="lazy" alt="Sürücü, kask ve tulum / Rider, helmet and suit">
+    <img src="img/gece-yan-720.webp" srcset="img/gece-yan-720.webp 720w, img/gece-yan-1280.webp 1280w" sizes="(min-width:52rem) 29vw, 50vw" width="1280" height="720" loading="lazy" alt="Mavi beyaz yarış motoru / Blue and white race bike">
+  </div>
+</section>
 
-<h2>Yalnızca telefonunuzda kalan veriler</h2>
-<ul>
-<li>Grafik, ses ve kontrol ayarları.</li>
-<li>Oyuna eklediğiniz müzikler ve çıkartma resimleri.</li>
-<li>Fotoğraf modu görüntüleri ve tekrar videoları. Yalnızca siz kaydettiğinizde galerinize eklenir.</li>
-<li><strong>Çalan şarkı (Android, isteğe bağlı):</strong> Müzik panelinde başka bir uygulamada çalan şarkıyı görmek isterseniz Android "Bildirim erişimi" izni ister. Oyun bildirimlerinizi okumaz; yalnızca çalan uygulamanın, şarkının ve sanatçının adını gösterir ve oynat/geç komutlarını gönderir. Bu bilgi saklanmaz ve bize gönderilmez. İzni telefonunuzun ayarlarından istediğiniz zaman kapatabilirsiniz.</li>
-</ul>
+<section class="bolum ikili">
+  <div>
+    <h2 lang="tr">Fotoğraf ve tekrar</h2>
+    <h2 lang="en">Photo and replay</h2>
+    <p lang="tr">Yarış geri sarılabilir. Fotoğraf modunda çekilen kareler galeriye kaydedilir.</p>
+    <p lang="en">You can rewind a race. Photo mode shots can be saved to your gallery.</p>
+    <ul class="liste" lang="tr">
+      <li><b>Grafik ayarları</b><span>Telefona göre otomatik seçilir, elle de değiştirilebilir.</span></li>
+      <li><b>Reklam yok</b><span>Gerçek parayla satın alma yok. İnternet yalnızca bulut kaydı için gerekir.</span></li>
+    </ul>
+    <ul class="liste" lang="en">
+      <li><b>Graphics</b><span>Set automatically for your phone; you can change them.</span></li>
+      <li><b>No ads</b><span>No real-money purchases. Internet is only needed for cloud save.</span></li>
+    </ul>
+  </div>
+  <div class="mozaik">
+    <img class="genis" src="img/vizor-720.webp" srcset="img/vizor-720.webp 720w, img/vizor-1280.webp 1280w" sizes="(min-width:52rem) 58vw, 100vw" width="1280" height="720" loading="lazy" alt="Fotoğraf modundan sürücü / Rider shot in photo mode">
+    <img class="genis" src="img/yesil-720.webp" srcset="img/yesil-720.webp 720w, img/yesil-1280.webp 1280w" sizes="(min-width:52rem) 58vw, 100vw" width="1280" height="720" loading="lazy" alt="Yeşil motor pistte / Green bike on track">
+  </div>
+</section>
 
-<h2>Verileri neden kullanıyoruz</h2>
-<p>İlerlemenizi saklayıp geri yüklemek, telefon değiştirdiğinizde taşımak, çevrimiçi yarışları çalıştırmak ve hataları bulup düzeltmek için. Reklam veya profil çıkarma için kullanmayız. İşleme, istediğiniz oyun özelliklerini sunmaya ve oyunu çalışır durumda tutma konusundaki meşru menfaatimize dayanır.</p>
-
-<h2>Kimlerle paylaşılır</h2>
-<ul>
-<li><strong>Unity Technologies:</strong> Oyuncu kimliği, bulut kaydı, çevrimiçi oda ve hata raporu hizmetlerini bizim adımıza sağlar. Ayrıntılar: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity oyuncu gizlilik politikası</a>.</li>
-<li><strong>Diğer oyuncular:</strong> Yalnızca çevrimiçi modda, yukarıda yazan bilgiler.</li>
-<li><strong>Yetkili makamlar:</strong> Yalnızca yasa gerektirirse.</li>
-</ul>
-<p>Bu hizmetlerin sunucuları yaşadığınız ülkenin dışında olabilir.</p>
-
-<h2>Güvenlik</h2>
-<p>Veriler Unity hizmetlerine şifreli bağlantıyla gönderilir. Hiçbir sistem tamamen risksiz değildir; bu yüzden yalnızca oyunun çalışması için gereken veriyi işleriz.</p>
-
-<h2>Ne kadar saklanır</h2>
-<ul>
-<li><strong>Oyuncu kimliği ve bulut kaydı:</strong> Siz silene veya silinmesini isteyene kadar.</li>
-<li><strong>Çevrimiçi bağlantı kayıtları:</strong> Unity tarafından en fazla 30 gün.</li>
-<li><strong>Çökme ve hata raporları:</strong> Unity tarafından 90 gün.</li>
-</ul>
-
-<h2 id="veri-silme">Verilerinizi silme</h2>
-<p><strong>Oyunun içinden:</strong> Ayarlar › Bulut Kaydı › Yönet › Bulut Verimi Sil. Buluttaki kaydınız ve oyuncu kimliğiniz kalıcı olarak silinir. Telefonunuzdaki ilerleme kalır; onu silmek için oyunu telefondan kaldırın. Telefonunuzun kendi yedeği açıksa orada bir kopya kalabilir.</p>
-<p><strong>Oyun artık yüklü değilse:</strong> <a href="mailto:sudedelikurtes@gmail.com?subject=iAmRider%20veri%20silme">sudedelikurtes@gmail.com</a> adresine "iAmRider veri silme" konusuyla yazın. Kayıtta gerçek adınız ve e-postanız bulunmadığı için telefon modelinizi, oyunda kullandığınız adı ve son oynadığınız tarihi ekleyin. Kaydı bulabilirsek 30 gün içinde sileriz; bulamazsak bunu size yazarız.</p>
-
-<h2>Haklarınız</h2>
-<p>KVKK, GDPR ve benzeri yasalar kapsamında verilerinize erişme, düzeltme, silme ve işlemeye itiraz etme haklarınız için <a href="mailto:sudedelikurtes@gmail.com">sudedelikurtes@gmail.com</a> adresine yazabilirsiniz. Ülkenizdeki veri koruma kurumuna da başvurabilirsiniz.</p>
-
-<h2>Çocuklar</h2>
-<p>Oyun 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek veri toplamayız. Bir çocuğun verisinin işlendiğini düşünüyorsanız bize yazın, sileriz.</p>
-
-<h2>Değişiklikler</h2>
-<p>Politika değişirse bu sayfayı ve yürürlük tarihini güncelleriz.</p>
-
-<h2>İletişim</h2>
-<p>elveargames<br><a href="mailto:sudedelikurtes@gmail.com">sudedelikurtes@gmail.com</a></p>
-</article>
-
-<article id="en" lang="en">
-<h1>iAmRider Privacy Policy</h1>
-<p class="soft">Effective date: 25 December 2026</p>
-<p>This policy explains what data the <strong>iAmRider</strong> mobile game, developed by elveargames ("we"), processes and why, who it is shared with, and how you can delete it.</p>
-
-<h2>In short</h2>
-<ul>
-<li>The game does not ask for your real name, email address, phone number, GPS location, contacts or advertising ID.</li>
-<li>There are no ads and no real-money purchases. We do not sell your data.</li>
-<li>The data below is processed to keep your progress, run online races and fix crashes.</li>
-</ul>
-
-<h2>Data we process</h2>
-<ul>
-<li><strong>Player ID:</strong> Unity creates a random player ID for cloud save and online races. There is no sign-up form, email or password.</li>
-<li><strong>Cloud save:</strong> in-game currency, motorcycles, parts, appearance choices, career progress, the name and number you put on the back of your suit, your phone model, game version and time of the save. Cloud save is on by default; you can turn it off in Settings.</li>
-<li><strong>Online races:</strong> if you use online mode, the rider name you choose, the name and number on your suit, your motorcycle and appearance, your position and speed in the race, and your race result are sent to the players in the room. If you open a room, your rider name also appears in the room list. We suggest not using your real name in these fields.</li>
-<li><strong>Crash and error reports:</strong> device model, operating system version, error log, performance information and a random ID for that installation of the game.</li>
-<li><strong>Connection data:</strong> your IP address is processed when the game connects to servers. An approximate region can be inferred from an IP address.</li>
-</ul>
-
-<h2>Data that stays on your phone</h2>
-<ul>
-<li>Graphics, sound and control settings.</li>
-<li>Music and sticker images you add to the game.</li>
-<li>Photo mode pictures and replay videos. They are added to your gallery only when you save them.</li>
-<li><strong>Now playing (Android, optional):</strong> if you want the music panel to show the song playing in another app, Android asks for "Notification access". The game does not read your notifications; it only shows the name of the playing app, song and artist, and sends play/skip commands. This information is not stored or sent to us. You can turn the permission off at any time in your phone's settings.</li>
-</ul>
-
-<h2>Why we use it</h2>
-<p>To save and restore your progress, move it when you change phones, run online races, and find and fix errors. We do not use it for advertising or profiling. We process it to provide the game features you ask for, and for our legitimate interest in keeping the game working.</p>
-
-<h2>Who it is shared with</h2>
-<ul>
-<li><strong>Unity Technologies:</strong> provides the player ID, cloud save, online room and error report services on our behalf. See the <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity privacy policy for players</a>.</li>
-<li><strong>Other players:</strong> only in online mode, the information listed above.</li>
-<li><strong>Authorities:</strong> only where the law requires it.</li>
-</ul>
-<p>The servers of these services may be outside the country you live in.</p>
-
-<h2>Security</h2>
-<p>Data is sent to Unity services over encrypted connections. No system is entirely free of risk, which is why we only process what the game needs to work.</p>
-
-<h2>How long it is kept</h2>
-<ul>
-<li><strong>Player ID and cloud save:</strong> until you delete them or ask us to.</li>
-<li><strong>Online connection records:</strong> up to 30 days, by Unity.</li>
-<li><strong>Crash and error reports:</strong> 90 days, by Unity.</li>
-</ul>
-
-<h2 id="delete-data">Deleting your data</h2>
-<p><strong>In the game:</strong> Settings › Cloud Save › Manage › Delete My Cloud Data. Your cloud save and player ID are permanently deleted. The progress on your phone stays; uninstall the game to remove it. If your phone's own backup is on, a copy may remain there.</p>
-<p><strong>If the game is no longer installed:</strong> email <a href="mailto:sudedelikurtes@gmail.com?subject=iAmRider%20data%20deletion">sudedelikurtes@gmail.com</a> with the subject "iAmRider data deletion". The save does not contain your real name or email, so please include your phone model, the name you used in the game and the date you last played. If we can find the save, we delete it within 30 days; if we cannot, we will tell you.</p>
-
-<h2>Your rights</h2>
-<p>For access, correction, deletion or objection requests under GDPR, KVKK and similar laws, email <a href="mailto:sudedelikurtes@gmail.com">sudedelikurtes@gmail.com</a>. You can also contact the data protection authority in your country.</p>
-
-<h2>Children</h2>
-<p>The game is not directed at children under 13 and we do not knowingly collect data from them. If you believe a child's data has been processed, contact us and we will delete it.</p>
-
-<h2>Changes</h2>
-<p>If this policy changes, we will update this page and its effective date.</p>
-
-<h2>Contact</h2>
-<p>elveargames<br><a href="mailto:sudedelikurtes@gmail.com">sudedelikurtes@gmail.com</a></p>
-</article>
+<section class="son">
+  <h2 lang="tr">İndir</h2>
+  <h2 lang="en">Download</h2>
+  <div class="magazalar">
+    <a class="magaza" data-magaza="play" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><strong>Google Play</strong></a>
+    <a class="magaza" data-magaza="apple" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><strong>App Store</strong></a>
+  </div>
+</section>
 </main>
+
+<footer>
+  <p>© 2026 elveargames</p>
+  <nav>
+    <a href="https://www.instagram.com/iamridergame" rel="noopener">Instagram @iamridergame</a>
+    <a href="gizlilik/#tr" lang="tr">Gizlilik politikası</a>
+    <a href="gizlilik/#en" lang="en">Privacy policy</a>
+    <a href="mailto:sudedelikurtes@gmail.com"><span lang="tr">Destek:</span><span lang="en">Support:</span> sudedelikurtes@gmail.com</a>
+  </nav>
+</footer>
+
+<script src="site.js"></script>
 </body>
 </html>
