@@ -53,6 +53,7 @@ a.magaza[href]:hover{background:#ffd04a}
 .beta{max-width:46rem}
 .beta>p{color:var(--soluk)}
 .beta .liste{margin-bottom:1.5rem}
+.beta h3{font-size:1.6rem;margin:2.25rem 0 .75rem}
 .basvur{display:inline-flex;min-height:3.4rem;padding:.55rem 1.6rem}
 .beta .not{font-size:.95rem;margin:1rem 0 0;overflow-wrap:anywhere}
 
