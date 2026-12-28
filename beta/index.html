@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<script>
+/* Dil: ?lang=tr|en, yoksa tarayıcının dili */
+(function () {
+  var m = /[?&]lang=(tr|en)\b/.exec(location.search);
+  var d = (navigator.languages && navigator.languages[0]) || navigator.language || "tr";
+  document.documentElement.lang = m ? m[1] : (/^tr\b/i.test(d) ? "tr" : "en");
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>iAmRider Beta</title>
+<meta name="description" content="iAmRider kapalı betasına katılma adımları. How to join the iAmRider closed beta.">
+<meta name="theme-color" content="#0f1119">
+<link rel="canonical" href="https://iamridergame.com/beta/">
+<link rel="icon" type="image/png" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iAmRider Beta">
+<meta property="og:url" content="https://iamridergame.com/beta/">
+<meta property="og:image" content="https://iamridergame.com/img/paylasim.jpg">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="ust">
+  <a class="marka" href="../"><img src="../img/simge-192.png" width="40" height="40" alt=""><span>iAm<b>Rider</b></span></a>
+  <div class="dil" role="group" aria-label="Dil / Language">
+    <button type="button" data-dil="tr">TR</button>
+    <button type="button" data-dil="en">EN</button>
+  </div>
+</header>
+
+<main>
+<section class="bolum beta">
+  <h2 lang="tr">Betaya katıl</h2>
+  <h2 lang="en">Join the beta</h2>
+
+  <h3>Android</h3>
+  <p lang="tr">Davet mailimiz geldiyse, Google Play'de <b>başvuruda yazdığın Gmail</b> ile giriş yap ve sırayla bas.</p>
+  <p lang="en">If you got our invite, sign in to Google Play with <b>the Gmail address you applied with</b>, then tap these in order.</p>
+
+  <p lang="tr"><a class="magaza basvur" href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener"><strong>1. Test kullanıcısı ol</strong></a></p>
+  <p lang="en"><a class="magaza basvur" href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener"><strong>1. Become a tester</strong></a></p>
+
+  <p lang="tr"><a class="magaza basvur" href="https://play.google.com/store/apps/details?id=com.elveargames.iamrider" rel="noopener"><strong>2. Play'den indir</strong></a></p>
+  <p lang="en"><a class="magaza basvur" href="https://play.google.com/store/apps/details?id=com.elveargames.iamrider" rel="noopener"><strong>2. Get it on Play</strong></a></p>
+
+  <p class="not" lang="tr">Yaklaşık 1,2 GB, Wi-Fi öneririz. En az 14 gün testten çıkma.</p>
+  <p class="not" lang="en">About 1.2 GB, Wi-Fi recommended. Please stay in the test for at least 14 days.</p>
+
+  <h3 lang="tr">Açılmıyor mu?</h3>
+  <h3 lang="en">Not working?</h3>
+  <ul class="liste" lang="tr">
+    <li><b>"Bulunamadı" ya da boş sayfa</b><span>Listeye yeni eklenmiş olabilirsin. 1 saat sonra tekrar dene.</span></li>
+    <li><b>Yine olmadı</b><span>Chrome'da açık olan hesabın başvurduğun Gmail olduğuna bak. Birden fazla hesabın varsa bu sayfayı gizli sekmede açıp o hesapla giriş yap.</span></li>
+    <li><b>Hâlâ olmuyorsa</b><span>Ekran görüntüsüyle <a href="mailto:ciddiolmayanmotorcu@gmail.com">ciddiolmayanmotorcu@gmail.com</a> adresine yaz.</span></li>
+  </ul>
+  <ul class="liste" lang="en">
+    <li><b>"Not found" or a blank page</b><span>You may have just been added to the list. Try again in an hour.</span></li>
+    <li><b>Still not working</b><span>Check that Chrome is signed in with the Gmail you applied with. If you have several accounts, open this page in an Incognito tab and sign in with that one.</span></li>
+    <li><b>No luck</b><span>Send a screenshot to <a href="mailto:ciddiolmayanmotorcu@gmail.com">ciddiolmayanmotorcu@gmail.com</a>.</span></li>
+  </ul>
+
+  <h3>iPhone</h3>
+  <p lang="tr">App Store'dan TestFlight'ı indir, sonra bas.</p>
+  <p lang="en">Install TestFlight from the App Store, then tap.</p>
+  <p lang="tr"><a class="magaza basvur" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>TestFlight'ta katıl</strong></a></p>
+  <p lang="en"><a class="magaza basvur" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>Join on TestFlight</strong></a></p>
+
+  <p class="not" lang="tr">Beta hediyesi: oyunda ana menünün sağ üstündeki KUPON'a <b>IAMRIDER20</b> yaz, 20.000 Coin kazan.</p>
+  <p class="not" lang="en">Beta gift: tap COUPON at the top right of the main menu and enter <b>IAMRIDER20</b> for 20,000 Coins.</p>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 elveargames</p>
+  <nav>
+    <a href="../gizlilik/#tr" lang="tr">Gizlilik politikası</a>
+    <a href="../gizlilik/#en" lang="en">Privacy policy</a>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  var dugmeler = document.querySelectorAll("[data-dil]");
+  function sec(dil) {
+    document.documentElement.lang = dil;
+    dugmeler.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-dil") === dil)); });
+  }
+  dugmeler.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var dil = b.getAttribute("data-dil");
+      sec(dil);
+      history.replaceState(null, "", "?lang=" + dil);
+    });
+  });
+  sec(document.documentElement.lang);
+})();
+</script>
+</body>
+</html>
