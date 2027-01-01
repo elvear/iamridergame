@@ -12,12 +12,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--zemin);color:var(--yazi);font:400 17px/1.6 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 img{display:block;max-width:100%;height:auto}
 a{color:var(--sari)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--sari);outline-offset:3px}
+a:focus-visible,select:focus-visible{outline:3px solid var(--sari);outline-offset:3px}
 h1,h2,h3{font-family:var(--dar);font-weight:600;line-height:1.05;text-wrap:balance}
 
 /* Dil: html[lang] hangisiyse o görünür */
-html[lang="tr"] body:not(.metin) [lang="en"],
-html[lang="en"] body:not(.metin) [lang="tr"]{display:none}
+html[lang="tr"] body:not(.metin) [lang]:not([lang="tr"]):not([lang="en-US"]),
+html[lang="en"] body:not(.metin) [lang]:not([lang="en"]):not([lang="en-US"]),
+html[lang="es"] body:not(.metin) [lang]:not([lang="es"]):not([lang="en-US"]),
+html[lang="pt"] body:not(.metin) [lang]:not([lang="pt"]):not([lang="en-US"]),
+html[lang="fr"] body:not(.metin) [lang]:not([lang="fr"]):not([lang="en-US"]),
+html[lang="ja"] body:not(.metin) [lang]:not([lang="ja"]):not([lang="en-US"]),
+html[lang="ko"] body:not(.metin) [lang]:not([lang="ko"]):not([lang="en-US"]){display:none}
+html[lang="ko"] body{word-break:keep-all}
+html[lang="ja"] :is(h1,h2,.marka),html[lang="ko"] :is(h1,h2){font-style:normal}
 
 /* Üst şerit */
 .ust{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem var(--kenar);border-bottom:1px solid var(--cizgi)}
@@ -25,9 +32,8 @@ html[lang="en"] body:not(.metin) [lang="tr"]{display:none}
 .marka img{width:40px;height:40px;border-radius:9px}
 .marka b{color:var(--sari)}
 .geri{color:var(--yazi);text-decoration:none;font-family:var(--dar);font-size:1.05rem}
-.dil{display:flex;gap:2px;transform:skewX(-10deg)}
-.dil button{border:0;background:var(--zemin2);color:var(--soluk);font:600 1rem/1 var(--dar);padding:.65rem .85rem;min-width:3rem;cursor:pointer}
-.dil button[aria-pressed="true"]{background:var(--sari);color:var(--zemin)}
+.dil{border:0;border-radius:0;background:var(--sari);color:var(--zemin);font:600 1rem/1.2 var(--dar);padding:.55rem .7rem;cursor:pointer}
+.dil option{background:var(--zemin2);color:var(--yazi)}
 
 /* Giriş */
 .giris{position:relative;overflow:hidden}

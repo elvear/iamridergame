@@ -11,11 +11,12 @@ var APP_STORE   = "";
 /* Eski gizlilik bağlantıları (/#veri-silme gibi) yeni sayfaya gider */
 if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("gizlilik/" + location.hash);
 
-/* Dil: ?lang=tr|en, yoksa tarayıcının dili */
+/* Dil: ?lang=tr|en|es|pt|fr|ja|ko, yoksa tarayıcının dili */
 (function () {
-  var m = /[?&]lang=(tr|en)\b/.exec(location.search);
+  var m = /[?&]lang=(tr|en|es|pt|fr|ja|ko)\b/.exec(location.search);
   var d = (navigator.languages && navigator.languages[0]) || navigator.language || "tr";
-  document.documentElement.lang = m ? m[1] : (/^tr\b/i.test(d) ? "tr" : "en");
+  var k = /^(tr|es|pt|fr|ja|ko)\b/i.exec(d);
+  document.documentElement.lang = m ? m[1] : (k ? k[1].toLowerCase() : "en");
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,10 +42,15 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
 
 <header class="ust">
   <a class="marka" href="./"><img src="img/simge-192.png" width="40" height="40" alt=""><span>iAm<b>Rider</b></span></a>
-  <div class="dil" role="group" aria-label="Dil / Language">
-    <button type="button" data-dil="tr">TR</button>
-    <button type="button" data-dil="en">EN</button>
-  </div>
+  <select class="dil" aria-label="Dil / Language">
+    <option value="tr">Türkçe</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="pt">Português</option>
+    <option value="fr">Français</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+  </select>
 </header>
 
 <main>
@@ -53,13 +59,23 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
   <div class="giris-yazi">
     <h1 lang="tr">Motosiklet<br>yarış <em>oyunu</em></h1>
     <h1 lang="en">Motorcycle<br>racing <em>game</em></h1>
+    <h1 lang="es">Juego de<br>carreras de <em>motos</em></h1>
+    <h1 lang="pt">Jogo de<br>corrida de <em>moto</em></h1>
+    <h1 lang="fr">Jeu de<br>course <em>moto</em></h1>
+    <h1 lang="ja">バイク<br><em>レースゲーム</em></h1>
+    <h1 lang="ko">모터사이클<br><em>레이싱 게임</em></h1>
     <p lang="tr">Telefonlar için. <span lang="en-US">First person view</span> ya da arkadan kamerayla oynanır.</p>
     <p lang="en">Made for phones. Play in first person view or with the chase camera.</p>
+    <p lang="es">Para móviles. Juega en primera persona o con la cámara trasera.</p>
+    <p lang="pt">Feito para celular. Jogue em primeira pessoa ou com a câmera traseira.</p>
+    <p lang="fr">Pensé pour mobile. Joue à la première personne ou avec la caméra arrière.</p>
+    <p lang="ja">スマホ向け。一人称視点か後方カメラでプレイできます。</p>
+    <p lang="ko">휴대폰용 게임. 1인칭 시점이나 후방 카메라로 즐길 수 있어요.</p>
     <div class="magazalar">
-      <a class="magaza" data-magaza="play" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><strong>Google Play</strong></a>
-      <a class="magaza" data-magaza="apple" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><strong>App Store</strong></a>
+      <a class="magaza" data-magaza="play" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><small lang="es">Muy pronto</small><small lang="pt">Em breve</small><small lang="fr">Bientôt</small><small lang="ja">近日公開</small><small lang="ko">출시 예정</small><strong>Google Play</strong></a>
+      <a class="magaza" data-magaza="apple" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><small lang="es">Muy pronto</small><small lang="pt">Em breve</small><small lang="fr">Bientôt</small><small lang="ja">近日公開</small><small lang="ko">출시 예정</small><strong>App Store</strong></a>
     </div>
-    <a class="beta-bag" href="#beta"><span lang="tr">Kapalı betaya başvur</span><span lang="en">Join the closed beta</span></a>
+    <a class="beta-bag" href="#beta"><span lang="tr">Kapalı betaya başvur</span><span lang="en">Join the closed beta</span><span lang="es">Únete a la beta cerrada</span><span lang="pt">Participe da beta fechada</span><span lang="fr">Rejoindre la bêta fermée</span><span lang="ja">クローズドベータに参加</span><span lang="ko">비공개 베타 참여</span></a>
   </div>
 </section>
 
@@ -67,6 +83,11 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
   <div>
     <h2 lang="tr">Yarış</h2>
     <h2 lang="en">Racing</h2>
+    <h2 lang="es">Carreras</h2>
+    <h2 lang="pt">Corridas</h2>
+    <h2 lang="fr">Courses</h2>
+    <h2 lang="ja">レース</h2>
+    <h2 lang="ko">레이스</h2>
     <ul class="liste" lang="tr">
       <li><b>Beş GP pisti</b><span>Çöl GP, Vadi GP, Rüzgar GP, Hız GP ve Gece GP.</span></li>
       <li><b>Yarış Yolu</b><span>Kariyer modu. Ödül ve yeni motor kazanılır.</span></li>
@@ -76,6 +97,31 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
       <li><b>Five GP tracks</b><span>Desert GP, Valley GP, Wind GP, Speed GP and Night GP.</span></li>
       <li><b>Race Road</b><span>Career mode with rewards and new bikes.</span></li>
       <li><b>Quick race and championship</b><span>Four difficulty levels.</span></li>
+    </ul>
+    <ul class="liste" lang="es">
+      <li><b>Cinco circuitos GP</b><span>GP del Desierto, GP del Valle, GP del Viento, GP de Velocidad y GP Nocturno.</span></li>
+      <li><b>Ruta de carreras</b><span>Modo carrera con premios y motos nuevas.</span></li>
+      <li><b>Carrera rápida y campeonato</b><span>Cuatro niveles de dificultad.</span></li>
+    </ul>
+    <ul class="liste" lang="pt">
+      <li><b>Cinco pistas GP</b><span>GP do Deserto, GP do Vale, GP do Vento, GP da Velocidade e GP Noturno.</span></li>
+      <li><b>Rota de corridas</b><span>Modo carreira com prêmios e motos novas.</span></li>
+      <li><b>Corrida rápida e campeonato</b><span>Quatro níveis de dificuldade.</span></li>
+    </ul>
+    <ul class="liste" lang="fr">
+      <li><b>Cinq circuits GP</b><span>GP du Désert, GP de la Vallée, GP du Vent, GP Vitesse et GP de Nuit.</span></li>
+      <li><b>Route de course</b><span>Mode carrière avec récompenses et nouvelles motos.</span></li>
+      <li><b>Course rapide et championnat</b><span>Quatre niveaux de difficulté.</span></li>
+    </ul>
+    <ul class="liste" lang="ja">
+      <li><b>5つのGPコース</b><span>デザートGP、バレーGP、ウインドGP、スピードGP、ナイトGP。</span></li>
+      <li><b>レースロード</b><span>賞金と新しいバイクがもらえるキャリアモード。</span></li>
+      <li><b>クイックレースと選手権</b><span>難易度は4段階。</span></li>
+    </ul>
+    <ul class="liste" lang="ko">
+      <li><b>GP 트랙 5개</b><span>데저트 GP, 밸리 GP, 윈드 GP, 스피드 GP, 나이트 GP.</span></li>
+      <li><b>레이스 로드</b><span>보상과 새 바이크를 얻는 커리어 모드.</span></li>
+      <li><b>빠른 레이스와 챔피언십</b><span>난이도 4단계.</span></li>
     </ul>
   </div>
   <div class="mozaik">
@@ -90,8 +136,18 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
   <div class="kokpit-baslik">
     <h2 lang="tr"><span lang="en-US">First person view</span></h2>
     <h2 lang="en">First person view</h2>
+    <h2 lang="es">Vista en primera persona</h2>
+    <h2 lang="pt">Visão em primeira pessoa</h2>
+    <h2 lang="fr">Vue à la première personne</h2>
+    <h2 lang="ja">一人称視点</h2>
+    <h2 lang="ko">1인칭 시점</h2>
     <p lang="tr">Her motorun gösterge ekranı ayrıdır. Arcade veya Gerçekçi sürüş seçilebilir, çekiş kontrolü ve sürüş yardımları ayarlanabilir. Motor sesleri gerçek motorlardan kaydedilmiştir.</p>
     <p lang="en">Each bike has its own dashboard. Arcade or Realistic handling, with adjustable traction control and riding aids. Engine sounds are recorded from real motorcycles.</p>
+    <p lang="es">Cada moto tiene su propio tablero. Conducción Arcade o Realista, con control de tracción y ayudas ajustables. El sonido de los motores está grabado de motos reales.</p>
+    <p lang="pt">Cada moto tem seu próprio painel. Pilotagem Arcade ou Realista, com controle de tração e assistências ajustáveis. Os sons dos motores foram gravados de motos reais.</p>
+    <p lang="fr">Chaque moto a son propre tableau de bord. Conduite Arcade ou Réaliste, avec antipatinage et aides réglables. Les sons des moteurs sont enregistrés sur de vraies motos.</p>
+    <p lang="ja">バイクごとに専用のメーターがあります。操作はアーケードかリアルを選べ、トラクションコントロールやアシストも調整できます。エンジン音は実車から録音しました。</p>
+    <p lang="ko">바이크마다 계기판이 다릅니다. 아케이드 또는 리얼 주행을 고르고 트랙션 컨트롤과 주행 보조를 조절할 수 있어요. 엔진 소리는 실제 바이크에서 녹음했습니다.</p>
   </div>
   <img class="kokpit-buyuk" src="img/fpv-duz-960.webp" srcset="img/fpv-duz-960.webp 960w, img/fpv-duz-1600.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" alt="First person view ve gösterge ekranı / First person view with live dashboard">
   <div class="kokpit-iki">
@@ -105,6 +161,11 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
   <div>
     <h2 lang="tr">Garaj</h2>
     <h2 lang="en">Garage</h2>
+    <h2 lang="es">Garaje</h2>
+    <h2 lang="pt">Garagem</h2>
+    <h2 lang="fr">Garage</h2>
+    <h2 lang="ja">ガレージ</h2>
+    <h2 lang="ko">차고</h2>
     <ul class="liste" lang="tr">
       <li><b>14 motor</b><span>Süperspor ve naked.</span></li>
       <li><b>Modifiye</b><span>Renk, jant, lastik, egzoz, ön cam, far, kaplama.</span></li>
@@ -116,6 +177,36 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
       <li><b>Customisation</b><span>Paint, rims, tyres, exhaust, windscreen, headlight, livery.</span></li>
       <li><b>Rider</b><span>Suit, helmet, boots and gloves in 14 colours.</span></li>
       <li><b>Dyno</b><span>Power measurement.</span></li>
+    </ul>
+    <ul class="liste" lang="es">
+      <li><b>14 motos</b><span>Superdeportivas y naked.</span></li>
+      <li><b>Personalización</b><span>Pintura, llantas, neumáticos, escape, cúpula, faro y diseños.</span></li>
+      <li><b>Piloto</b><span>Mono, casco, botas y guantes en 14 colores.</span></li>
+      <li><b>Dyno</b><span>Mide la potencia.</span></li>
+    </ul>
+    <ul class="liste" lang="pt">
+      <li><b>14 motos</b><span>Superesportivas e nakeds.</span></li>
+      <li><b>Personalização</b><span>Pintura, rodas, pneus, escapamento, bolha, farol e adesivagem.</span></li>
+      <li><b>Piloto</b><span>Macacão, capacete, botas e luvas em 14 cores.</span></li>
+      <li><b>Dinamômetro</b><span>Medição de potência.</span></li>
+    </ul>
+    <ul class="liste" lang="fr">
+      <li><b>14 motos</b><span>Sportives et roadsters.</span></li>
+      <li><b>Personnalisation</b><span>Peinture, jantes, pneus, échappement, bulle, phare et décos.</span></li>
+      <li><b>Pilote</b><span>Combinaison, casque, bottes et gants en 14 couleurs.</span></li>
+      <li><b>Banc moteur</b><span>Mesure de la puissance.</span></li>
+    </ul>
+    <ul class="liste" lang="ja">
+      <li><b>14台のバイク</b><span>スーパースポーツとネイキッド。</span></li>
+      <li><b>カスタム</b><span>カラー、ホイール、タイヤ、マフラー、スクリーン、ヘッドライト、デカール。</span></li>
+      <li><b>ライダー</b><span>スーツ、ヘルメット、ブーツ、14色のグローブ。</span></li>
+      <li><b>ダイノ</b><span>パワー測定。</span></li>
+    </ul>
+    <ul class="liste" lang="ko">
+      <li><b>바이크 14대</b><span>슈퍼스포츠와 네이키드.</span></li>
+      <li><b>커스터마이징</b><span>도색, 휠, 타이어, 배기, 윈드스크린, 헤드라이트, 데칼.</span></li>
+      <li><b>라이더</b><span>슈트, 헬멧, 부츠, 14가지 색 장갑.</span></li>
+      <li><b>다이노</b><span>출력 측정.</span></li>
     </ul>
   </div>
   <div class="mozaik">
@@ -129,8 +220,18 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
   <div>
     <h2 lang="tr">Fotoğraf ve tekrar</h2>
     <h2 lang="en">Photo and replay</h2>
+    <h2 lang="es">Fotos y repetición</h2>
+    <h2 lang="pt">Fotos e replay</h2>
+    <h2 lang="fr">Photo et replay</h2>
+    <h2 lang="ja">フォトとリプレイ</h2>
+    <h2 lang="ko">사진과 리플레이</h2>
     <p lang="tr">Yarış geri sarılabilir. Fotoğraf modunda çekilen kareler galeriye kaydedilir.</p>
     <p lang="en">You can rewind a race. Photo mode shots can be saved to your gallery.</p>
+    <p lang="es">Puedes rebobinar la carrera. Las fotos del modo foto se guardan en tu galería.</p>
+    <p lang="pt">Dá para voltar a corrida. As fotos do modo foto vão para a sua galeria.</p>
+    <p lang="fr">Tu peux rembobiner la course. Les clichés du mode photo vont dans ta galerie.</p>
+    <p lang="ja">レースは巻き戻せます。フォトモードの写真はギャラリーに保存できます。</p>
+    <p lang="ko">레이스를 되감을 수 있고, 포토 모드 사진은 갤러리에 저장됩니다.</p>
     <ul class="liste" lang="tr">
       <li><b>Grafik ayarları</b><span>Telefona göre otomatik seçilir, elle de değiştirilebilir.</span></li>
       <li><b>Reklam yok</b><span>Gerçek parayla satın alma yok. İnternet yalnızca bulut kaydı ve çevrimiçi yarış için gerekir.</span></li>
@@ -138,6 +239,26 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
     <ul class="liste" lang="en">
       <li><b>Graphics</b><span>Set automatically for your phone; you can change them.</span></li>
       <li><b>No ads</b><span>No real-money purchases. Internet is only needed for cloud save and online races.</span></li>
+    </ul>
+    <ul class="liste" lang="es">
+      <li><b>Gráficos</b><span>Se ajustan solos según tu móvil; puedes cambiarlos.</span></li>
+      <li><b>Sin anuncios</b><span>Sin compras con dinero real. Internet solo hace falta para el guardado en la nube y las carreras en línea.</span></li>
+    </ul>
+    <ul class="liste" lang="pt">
+      <li><b>Gráficos</b><span>Ajustados automaticamente ao seu celular; você pode mudar.</span></li>
+      <li><b>Sem anúncios</b><span>Sem compras com dinheiro real. Internet só é necessária para o salvamento na nuvem e corridas online.</span></li>
+    </ul>
+    <ul class="liste" lang="fr">
+      <li><b>Graphismes</b><span>Réglés automatiquement selon ton téléphone ; modifiables.</span></li>
+      <li><b>Sans publicité</b><span>Aucun achat en argent réel. Internet ne sert qu'à la sauvegarde cloud et aux courses en ligne.</span></li>
+    </ul>
+    <ul class="liste" lang="ja">
+      <li><b>グラフィック</b><span>端末に合わせて自動設定。手動でも変更できます。</span></li>
+      <li><b>広告なし</b><span>現金での課金はありません。ネット接続はクラウドセーブとオンラインレースだけに必要です。</span></li>
+    </ul>
+    <ul class="liste" lang="ko">
+      <li><b>그래픽</b><span>휴대폰에 맞춰 자동 설정되며 직접 바꿀 수 있어요.</span></li>
+      <li><b>광고 없음</b><span>현금 결제가 없습니다. 인터넷은 클라우드 저장과 온라인 레이스에만 필요해요.</span></li>
     </ul>
   </div>
   <div class="mozaik">
@@ -149,8 +270,18 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
 <section class="bolum beta" id="beta">
   <h2 lang="tr">Kapalı beta</h2>
   <h2 lang="en">Closed beta</h2>
+  <h2 lang="es">Beta cerrada</h2>
+  <h2 lang="pt">Beta fechada</h2>
+  <h2 lang="fr">Bêta fermée</h2>
+  <h2 lang="ja">クローズドベータ</h2>
+  <h2 lang="ko">비공개 베타</h2>
   <p lang="tr">Android ve iPhone için.</p>
   <p lang="en">For Android and iPhone.</p>
+  <p lang="es">Para Android y iPhone.</p>
+  <p lang="pt">Para Android e iPhone.</p>
+  <p lang="fr">Pour Android et iPhone.</p>
+  <p lang="ja">AndroidとiPhoneに対応。ゲームの表示言語はまだ日本語に対応していません。</p>
+  <p lang="ko">Android와 iPhone 지원. 게임 안에서는 아직 한국어를 지원하지 않아요.</p>
   <h3>Android</h3>
   <ol class="liste" lang="tr">
     <li><b>1. Başvur</b><span>Google Play'de kullandığın Gmail adresini gönder.</span></li>
@@ -162,28 +293,88 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
     <li><b>2. Opt in</b><span>When we reply that you are on the list, press "Become a tester" on the <a href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener">test page</a>.</span></li>
     <li><b>3. Install</b><span>Please stay in the test for at least 14 days.</span></li>
   </ol>
+  <ol class="liste" lang="es">
+      <li><b>1. Solicita</b><span>Envíanos la dirección de Gmail que usas en Google Play.</span></li>
+      <li><b>2. Únete</b><span>Cuando te confirmemos que estás en la lista, pulsa "Convertirme en tester" en la <a href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener">página de la prueba</a>.</span></li>
+      <li><b>3. Instala</b><span>Quédate en la prueba al menos 14 días.</span></li>
+    </ol>
+  <ol class="liste" lang="pt">
+      <li><b>1. Inscreva-se</b><span>Envie o Gmail que você usa no Google Play.</span></li>
+      <li><b>2. Entre no teste</b><span>Quando respondermos que você está na lista, toque em "Tornar-se um testador" na <a href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener">página do teste</a>.</span></li>
+      <li><b>3. Instale</b><span>Fique no teste por pelo menos 14 dias.</span></li>
+    </ol>
+  <ol class="liste" lang="fr">
+      <li><b>1. Inscris-toi</b><span>Envoie-nous l'adresse Gmail que tu utilises sur Google Play.</span></li>
+      <li><b>2. Rejoins le test</b><span>Quand nous confirmons que tu es sur la liste, touche "Devenir testeur" sur la <a href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener">page du test</a>.</span></li>
+      <li><b>3. Installe</b><span>Reste dans le test au moins 14 jours.</span></li>
+    </ol>
+  <ol class="liste" lang="ja">
+      <li><b>1. 申し込む</b><span>Google Playで使っているGmailアドレスを送ってください。</span></li>
+      <li><b>2. テストに参加</b><span>登録完了の返信が届いたら、<a href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener">テストページ</a>で「テスターになる」を押してください。</span></li>
+      <li><b>3. インストール</b><span>14日以上テストに参加したままにしてください。</span></li>
+    </ol>
+  <ol class="liste" lang="ko">
+      <li><b>1. 신청</b><span>Google Play에서 쓰는 Gmail 주소를 보내 주세요.</span></li>
+      <li><b>2. 테스트 참여</b><span>목록에 추가됐다는 답장을 받으면 <a href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener">테스트 페이지</a>에서 "테스터로 참여"를 누르세요.</span></li>
+      <li><b>3. 설치</b><span>최소 14일 동안 테스트를 유지해 주세요.</span></li>
+    </ol>
   <a class="magaza basvur" lang="tr" href="mailto:sudedelikurtes@gmail.com?subject=iAmRider%20beta%20ba%C5%9Fvurusu&amp;body=Merhaba%2C%20iAmRider%20kapal%C4%B1%20betas%C4%B1na%20kat%C4%B1lmak%20istiyorum.%0A%0AGoogle%20Play%27de%20kulland%C4%B1%C4%9F%C4%B1m%20Gmail%20adresi%3A%20%0A"><strong>Android için başvur</strong></a>
   <a class="magaza basvur" lang="en" href="mailto:sudedelikurtes@gmail.com?subject=iAmRider%20beta%20request&amp;body=Hi%2C%20I%20would%20like%20to%20join%20the%20iAmRider%20closed%20beta.%0A%0AThe%20Gmail%20address%20I%20use%20on%20Google%20Play%3A%20%0A"><strong>Apply for Android</strong></a>
+  <a class="magaza basvur" lang="es" href="mailto:sudedelikurtes@gmail.com?subject=iAmRider%20beta%20request&amp;body=Hola%2C%20quiero%20unirme%20a%20la%20beta%20cerrada%20de%20iAmRider.%0A%0AEl%20Gmail%20que%20uso%20en%20Google%20Play%3A%20%0A"><strong>Solicitar para Android</strong></a>
+  <a class="magaza basvur" lang="pt" href="mailto:sudedelikurtes@gmail.com?subject=iAmRider%20beta%20request&amp;body=Ol%C3%A1%2C%20quero%20participar%20da%20beta%20fechada%20do%20iAmRider.%0A%0AO%20Gmail%20que%20uso%20no%20Google%20Play%3A%20%0A"><strong>Inscrever-se no Android</strong></a>
+  <a class="magaza basvur" lang="fr" href="mailto:sudedelikurtes@gmail.com?subject=iAmRider%20beta%20request&amp;body=Bonjour%2C%20je%20souhaite%20rejoindre%20la%20b%C3%AAta%20ferm%C3%A9e%20d%27iAmRider.%0A%0AL%27adresse%20Gmail%20que%20j%27utilise%20sur%20Google%20Play%20%3A%20%0A"><strong>S'inscrire sur Android</strong></a>
+  <a class="magaza basvur" lang="ja" href="mailto:sudedelikurtes@gmail.com?subject=iAmRider%20beta%20request&amp;body=iAmRider%E3%81%AE%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%BA%E3%83%89%E3%83%99%E3%83%BC%E3%82%BF%E3%81%AB%E5%8F%82%E5%8A%A0%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%0A%0AGoogle%20Play%E3%81%A7%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8BGmail%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%3A%20%0A"><strong>Androidで申し込む</strong></a>
+  <a class="magaza basvur" lang="ko" href="mailto:sudedelikurtes@gmail.com?subject=iAmRider%20beta%20request&amp;body=iAmRider%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%EB%B2%A0%ED%83%80%EC%97%90%20%EC%B0%B8%EC%97%AC%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%96%B4%EC%9A%94.%0A%0AGoogle%20Play%EC%97%90%EC%84%9C%20%EC%93%B0%EB%8A%94%20Gmail%20%EC%A3%BC%EC%86%8C%3A%20%0A"><strong>Android 신청</strong></a>
   <p class="not" lang="tr">E-posta uygulaman açılmazsa sudedelikurtes@gmail.com adresine yaz. E-posta adresini yalnız test listesi için kullanırız; istersen sileriz.</p>
   <p class="not" lang="en">If your mail app does not open, write to sudedelikurtes@gmail.com. We use your email address only for the tester list and delete it if you ask.</p>
+  <p class="not" lang="es">Si no se abre tu correo, escribe a sudedelikurtes@gmail.com. Usamos tu correo solo para la lista de testers y lo borramos si lo pides.</p>
+  <p class="not" lang="pt">Se o app de e-mail não abrir, escreva para sudedelikurtes@gmail.com. Usamos seu e-mail só para a lista de testadores e apagamos se você pedir.</p>
+  <p class="not" lang="fr">Si ton application mail ne s'ouvre pas, écris à sudedelikurtes@gmail.com. Ton adresse ne sert qu'à la liste des testeurs et nous la supprimons sur demande.</p>
+  <p class="not" lang="ja">メールアプリが開かない場合は sudedelikurtes@gmail.com にメールしてください。アドレスはテスター登録にのみ使い、ご希望があれば削除します。</p>
+  <p class="not" lang="ko">메일 앱이 열리지 않으면 sudedelikurtes@gmail.com으로 보내 주세요. 이메일 주소는 테스터 목록에만 사용하며 요청하면 삭제합니다.</p>
   <p class="not" lang="tr">Cevabımız mail olarak gelir. Gelen kutunda göremezsen <b>Spam</b> klasörüne de bak.</p>
   <p class="not" lang="en">We reply by email. If it is not in your inbox, check your <b>Spam</b> folder too.</p>
+  <p class="not" lang="es">Respondemos por correo. Si no está en tu bandeja de entrada, mira también en <b>Spam</b>.</p>
+  <p class="not" lang="pt">Respondemos por e-mail. Se não estiver na caixa de entrada, olhe também no <b>Spam</b>.</p>
+  <p class="not" lang="fr">Nous répondons par e-mail. Si rien dans ta boîte de réception, regarde aussi dans les <b>Spam</b>.</p>
+  <p class="not" lang="ja">返信はメールで届きます。受信トレイにない場合は<b>迷惑メール</b>フォルダも確認してください。</p>
+  <p class="not" lang="ko">답장은 메일로 보내 드려요. 받은편지함에 없으면 <b>스팸함</b>도 확인해 주세요.</p>
 
   <h3>iPhone</h3>
   <p lang="tr">iPhone'una App Store'dan TestFlight'ı indir, sonra bu butonla betaya katıl. Başvuru gerekmiyor.</p>
   <p lang="en">Install TestFlight from the App Store on your iPhone, then join with this button. No application needed.</p>
+  <p lang="es">Instala TestFlight desde el App Store en tu iPhone y únete con este botón. No hace falta solicitud.</p>
+  <p lang="pt">Instale o TestFlight pela App Store no seu iPhone e entre com este botão. Não precisa de inscrição.</p>
+  <p lang="fr">Installe TestFlight depuis l'App Store sur ton iPhone, puis rejoins avec ce bouton. Pas d'inscription.</p>
+  <p lang="ja">iPhoneのApp StoreからTestFlightを入れて、このボタンから参加してください。申し込みは不要です。</p>
+  <p lang="ko">iPhone의 App Store에서 TestFlight를 설치한 뒤 이 버튼으로 참여하세요. 신청은 필요 없어요.</p>
   <a class="magaza basvur" lang="tr" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>TestFlight'ta katıl</strong></a>
   <a class="magaza basvur" lang="en" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>Join on TestFlight</strong></a>
+  <a class="magaza basvur" lang="es" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>Unirme en TestFlight</strong></a>
+  <a class="magaza basvur" lang="pt" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>Entrar pelo TestFlight</strong></a>
+  <a class="magaza basvur" lang="fr" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>Rejoindre sur TestFlight</strong></a>
+  <a class="magaza basvur" lang="ja" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>TestFlightで参加</strong></a>
+  <a class="magaza basvur" lang="ko" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>TestFlight로 참여</strong></a>
   <p class="not" lang="tr">Beta hediyesi: oyunda ana menünün sağ üstündeki KUPON'a <b>IAMRIDER20</b> yaz, 20.000 Coin kazan.</p>
   <p class="not" lang="en">Beta gift: tap COUPON at the top right of the main menu and enter <b>IAMRIDER20</b> for 20,000 Coins.</p>
+  <p class="not" lang="es">Regalo de la beta: pulsa CUPÓN arriba a la derecha del menú principal, escribe <b>IAMRIDER20</b> y consigue 20.000 Coins.</p>
+  <p class="not" lang="pt">Presente da beta: toque em CUPOM no canto superior direito do menu principal, digite <b>IAMRIDER20</b> e ganhe 20.000 Coins.</p>
+  <p class="not" lang="fr">Cadeau bêta : touche COUPON en haut à droite du menu principal, saisis <b>IAMRIDER20</b> et reçois 20 000 Coins.</p>
+  <p class="not" lang="ja">ベータ特典：メインメニュー右上の「COUPON」で <b>IAMRIDER20</b> を入力すると 20,000 Coins がもらえます。</p>
+  <p class="not" lang="ko">베타 선물: 메인 메뉴 오른쪽 위의 COUPON을 눌러 <b>IAMRIDER20</b>을 입력하면 20,000 Coins를 드려요.</p>
 </section>
 
 <section class="son">
   <h2 lang="tr">İndir</h2>
   <h2 lang="en">Download</h2>
+  <h2 lang="es">Descarga</h2>
+  <h2 lang="pt">Baixar</h2>
+  <h2 lang="fr">Télécharger</h2>
+  <h2 lang="ja">ダウンロード</h2>
+  <h2 lang="ko">다운로드</h2>
   <div class="magazalar">
-    <a class="magaza" data-magaza="play" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><strong>Google Play</strong></a>
-    <a class="magaza" data-magaza="apple" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><strong>App Store</strong></a>
+    <a class="magaza" data-magaza="play" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><small lang="es">Muy pronto</small><small lang="pt">Em breve</small><small lang="fr">Bientôt</small><small lang="ja">近日公開</small><small lang="ko">출시 예정</small><strong>Google Play</strong></a>
+    <a class="magaza" data-magaza="apple" aria-disabled="true"><small lang="tr">Yakında</small><small lang="en">Coming soon</small><small lang="es">Muy pronto</small><small lang="pt">Em breve</small><small lang="fr">Bientôt</small><small lang="ja">近日公開</small><small lang="ko">출시 예정</small><strong>App Store</strong></a>
   </div>
 </section>
 </main>
@@ -194,7 +385,12 @@ if (/^#(veri-silme|delete-data|tr|en)$/.test(location.hash)) location.replace("g
     <a href="https://www.instagram.com/iamridergame" rel="noopener">Instagram @iamridergame</a>
     <a href="gizlilik/#tr" lang="tr">Gizlilik politikası</a>
     <a href="gizlilik/#en" lang="en">Privacy policy</a>
-    <a href="mailto:sudedelikurtes@gmail.com"><span lang="tr">Destek:</span><span lang="en">Support:</span> sudedelikurtes@gmail.com</a>
+    <a href="gizlilik/#en" lang="es">Política de privacidad (en inglés)</a>
+    <a href="gizlilik/#en" lang="pt">Política de privacidade (em inglês)</a>
+    <a href="gizlilik/#en" lang="fr">Politique de confidentialité (en anglais)</a>
+    <a href="gizlilik/#en" lang="ja">プライバシーポリシー（英語）</a>
+    <a href="gizlilik/#en" lang="ko">개인정보 처리방침 (영어)</a>
+    <a href="mailto:sudedelikurtes@gmail.com"><span lang="tr">Destek:</span><span lang="en">Support:</span><span lang="es">Soporte:</span><span lang="pt">Suporte:</span><span lang="fr">Assistance :</span><span lang="ja">サポート：</span><span lang="ko">지원:</span> sudedelikurtes@gmail.com</a>
   </nav>
 </footer>
 
