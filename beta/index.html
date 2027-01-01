@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* Dil: ?lang=tr|en, yoksa tarayıcının dili */
+/* Dil: ?lang=tr|en|es|pt|fr|ja|ko, yoksa tarayıcının dili */
 (function () {
-  var m = /[?&]lang=(tr|en)\b/.exec(location.search);
+  var m = /[?&]lang=(tr|en|es|pt|fr|ja|ko)\b/.exec(location.search);
   var d = (navigator.languages && navigator.languages[0]) || navigator.language || "tr";
-  document.documentElement.lang = m ? m[1] : (/^tr\b/i.test(d) ? "tr" : "en");
+  var k = /^(tr|es|pt|fr|ja|ko)\b/i.exec(d);
+  document.documentElement.lang = m ? m[1] : (k ? k[1].toLowerCase() : "en");
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,32 +29,67 @@
 
 <header class="ust">
   <a class="marka" href="../"><img src="../img/simge-192.png" width="40" height="40" alt=""><span>iAm<b>Rider</b></span></a>
-  <div class="dil" role="group" aria-label="Dil / Language">
-    <button type="button" data-dil="tr">TR</button>
-    <button type="button" data-dil="en">EN</button>
-  </div>
+  <select class="dil" aria-label="Dil / Language">
+    <option value="tr">Türkçe</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="pt">Português</option>
+    <option value="fr">Français</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+  </select>
 </header>
 
 <main>
 <section class="bolum beta">
   <h2 lang="tr">Betaya katıl</h2>
   <h2 lang="en">Join the beta</h2>
+  <h2 lang="es">Únete a la beta</h2>
+  <h2 lang="pt">Participe da beta</h2>
+  <h2 lang="fr">Rejoindre la bêta</h2>
+  <h2 lang="ja">ベータに参加</h2>
+  <h2 lang="ko">베타 참여</h2>
 
   <h3>Android</h3>
   <p lang="tr">Davet mailimiz geldiyse, Google Play'de <b>başvuruda yazdığın Gmail</b> ile giriş yap ve sırayla bas.</p>
   <p lang="en">If you got our invite, sign in to Google Play with <b>the Gmail address you applied with</b>, then tap these in order.</p>
+  <p lang="es">Si recibiste nuestra invitación, entra en Google Play con <b>el Gmail de tu solicitud</b> y pulsa en este orden.</p>
+  <p lang="pt">Se você recebeu o convite, entre no Google Play com <b>o Gmail da inscrição</b> e toque nesta ordem.</p>
+  <p lang="fr">Si tu as reçu notre invitation, connecte-toi à Google Play avec <b>le Gmail de ton inscription</b>, puis touche dans l'ordre.</p>
+  <p lang="ja">招待メールが届いたら、<b>申し込みに使ったGmail</b>でGoogle Playにログインして、順番に押してください。</p>
+  <p lang="ko">초대 메일을 받았다면 <b>신청한 Gmail</b>로 Google Play에 로그인한 뒤 순서대로 누르세요.</p>
 
   <p lang="tr"><a class="magaza basvur" href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener"><strong>1. Test kullanıcısı ol</strong></a></p>
   <p lang="en"><a class="magaza basvur" href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener"><strong>1. Become a tester</strong></a></p>
+  <p lang="es"><a class="magaza basvur" href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener"><strong>1. Convertirme en tester</strong></a></p>
+  <p lang="pt"><a class="magaza basvur" href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener"><strong>1. Tornar-se testador</strong></a></p>
+  <p lang="fr"><a class="magaza basvur" href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener"><strong>1. Devenir testeur</strong></a></p>
+  <p lang="ja"><a class="magaza basvur" href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener"><strong>1. テスターになる</strong></a></p>
+  <p lang="ko"><a class="magaza basvur" href="https://play.google.com/apps/testing/com.elveargames.iamrider" rel="noopener"><strong>1. 테스터 되기</strong></a></p>
 
   <p lang="tr"><a class="magaza basvur" href="https://play.google.com/store/apps/details?id=com.elveargames.iamrider" rel="noopener"><strong>2. Play'den indir</strong></a></p>
   <p lang="en"><a class="magaza basvur" href="https://play.google.com/store/apps/details?id=com.elveargames.iamrider" rel="noopener"><strong>2. Get it on Play</strong></a></p>
+  <p lang="es"><a class="magaza basvur" href="https://play.google.com/store/apps/details?id=com.elveargames.iamrider" rel="noopener"><strong>2. Descargar en Play</strong></a></p>
+  <p lang="pt"><a class="magaza basvur" href="https://play.google.com/store/apps/details?id=com.elveargames.iamrider" rel="noopener"><strong>2. Baixar no Play</strong></a></p>
+  <p lang="fr"><a class="magaza basvur" href="https://play.google.com/store/apps/details?id=com.elveargames.iamrider" rel="noopener"><strong>2. Télécharger sur Play</strong></a></p>
+  <p lang="ja"><a class="magaza basvur" href="https://play.google.com/store/apps/details?id=com.elveargames.iamrider" rel="noopener"><strong>2. Playで入手</strong></a></p>
+  <p lang="ko"><a class="magaza basvur" href="https://play.google.com/store/apps/details?id=com.elveargames.iamrider" rel="noopener"><strong>2. Play에서 받기</strong></a></p>
 
   <p class="not" lang="tr">Yaklaşık 1,2 GB, Wi-Fi öneririz. En az 14 gün testten çıkma.</p>
   <p class="not" lang="en">About 1.2 GB, Wi-Fi recommended. Please stay in the test for at least 14 days.</p>
+  <p class="not" lang="es">Ocupa unos 1,2 GB; mejor con Wi-Fi. Quédate en la prueba al menos 14 días.</p>
+  <p class="not" lang="pt">Cerca de 1,2 GB; de preferência no Wi-Fi. Fique no teste por pelo menos 14 dias.</p>
+  <p class="not" lang="fr">Environ 1,2 Go, Wi-Fi conseillé. Reste dans le test au moins 14 jours.</p>
+  <p class="not" lang="ja">約1.2GBあるのでWi-Fiがおすすめです。14日以上テストに参加したままにしてください。</p>
+  <p class="not" lang="ko">약 1.2GB이므로 Wi-Fi를 권장해요. 최소 14일 동안 테스트를 유지해 주세요.</p>
 
   <h3 lang="tr">Açılmıyor mu?</h3>
   <h3 lang="en">Not working?</h3>
+  <h3 lang="es">¿No funciona?</h3>
+  <h3 lang="pt">Não abriu?</h3>
+  <h3 lang="fr">Ça ne marche pas ?</h3>
+  <h3 lang="ja">うまくいかないとき</h3>
+  <h3 lang="ko">안 되나요?</h3>
   <ul class="liste" lang="tr">
     <li><b>"Bulunamadı" ya da boş sayfa</b><span>Listeye yeni eklenmiş olabilirsin. 1 saat sonra tekrar dene.</span></li>
     <li><b>Yine olmadı</b><span>Chrome'da açık olan hesabın başvurduğun Gmail olduğuna bak. Birden fazla hesabın varsa bu sayfayı gizli sekmede açıp o hesapla giriş yap.</span></li>
@@ -64,15 +100,55 @@
     <li><b>Still not working</b><span>Check that Chrome is signed in with the Gmail you applied with. If you have several accounts, open this page in an Incognito tab and sign in with that one.</span></li>
     <li><b>No luck</b><span>Send a screenshot to <a href="mailto:ciddiolmayanmotorcu@gmail.com">ciddiolmayanmotorcu@gmail.com</a>.</span></li>
   </ul>
+  <ul class="liste" lang="es">
+      <li><b>"No se encontró" o página en blanco</b><span>Puede que te acaben de añadir. Prueba otra vez en una hora.</span></li>
+      <li><b>Sigue sin funcionar</b><span>Comprueba que Chrome usa el Gmail de tu solicitud. Si tienes varias cuentas, abre esta página en una pestaña de incógnito y entra con esa.</span></li>
+      <li><b>Nada</b><span>Envía una captura a <a href="mailto:ciddiolmayanmotorcu@gmail.com">ciddiolmayanmotorcu@gmail.com</a>.</span></li>
+    </ul>
+  <ul class="liste" lang="pt">
+      <li><b>"Não encontrado" ou página em branco</b><span>Você pode ter acabado de entrar na lista. Tente de novo em uma hora.</span></li>
+      <li><b>Ainda não funciona</b><span>Confira se o Chrome está no Gmail da inscrição. Se tiver várias contas, abra esta página em uma guia anônima e entre com essa.</span></li>
+      <li><b>Sem sucesso</b><span>Envie uma captura de tela para <a href="mailto:ciddiolmayanmotorcu@gmail.com">ciddiolmayanmotorcu@gmail.com</a>.</span></li>
+    </ul>
+  <ul class="liste" lang="fr">
+      <li><b>"Introuvable" ou page blanche</b><span>Tu viens peut-être d'être ajouté. Réessaie dans une heure.</span></li>
+      <li><b>Toujours rien</b><span>Vérifie que Chrome utilise le Gmail de ton inscription. Si tu as plusieurs comptes, ouvre cette page en navigation privée et connecte-toi avec celui-là.</span></li>
+      <li><b>Toujours bloqué</b><span>Envoie une capture d'écran à <a href="mailto:ciddiolmayanmotorcu@gmail.com">ciddiolmayanmotorcu@gmail.com</a>.</span></li>
+    </ul>
+  <ul class="liste" lang="ja">
+      <li><b>「見つかりません」や白い画面</b><span>登録されたばかりかもしれません。1時間後にもう一度お試しください。</span></li>
+      <li><b>まだ開けない</b><span>Chromeが申し込みのGmailになっているか確認してください。アカウントが複数ある場合は、シークレットタブでこのページを開き、そのアカウントでログインしてください。</span></li>
+      <li><b>解決しないとき</b><span>スクリーンショットを <a href="mailto:ciddiolmayanmotorcu@gmail.com">ciddiolmayanmotorcu@gmail.com</a> に送ってください。</span></li>
+    </ul>
+  <ul class="liste" lang="ko">
+      <li><b>"찾을 수 없음" 또는 빈 화면</b><span>방금 목록에 추가됐을 수 있어요. 1시간 뒤에 다시 시도해 주세요.</span></li>
+      <li><b>그래도 안 될 때</b><span>Chrome이 신청한 Gmail로 로그인되어 있는지 확인하세요. 계정이 여러 개라면 시크릿 탭에서 이 페이지를 열고 그 계정으로 로그인하세요.</span></li>
+      <li><b>해결이 안 되면</b><span>스크린샷을 <a href="mailto:ciddiolmayanmotorcu@gmail.com">ciddiolmayanmotorcu@gmail.com</a>으로 보내 주세요.</span></li>
+    </ul>
 
   <h3>iPhone</h3>
   <p lang="tr">App Store'dan TestFlight'ı indir, sonra bas.</p>
   <p lang="en">Install TestFlight from the App Store, then tap.</p>
+  <p lang="es">Instala TestFlight desde el App Store y pulsa.</p>
+  <p lang="pt">Instale o TestFlight pela App Store e toque.</p>
+  <p lang="fr">Installe TestFlight depuis l'App Store, puis touche.</p>
+  <p lang="ja">App StoreからTestFlightを入れて、押してください。</p>
+  <p lang="ko">App Store에서 TestFlight를 설치한 뒤 누르세요.</p>
   <p lang="tr"><a class="magaza basvur" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>TestFlight'ta katıl</strong></a></p>
   <p lang="en"><a class="magaza basvur" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>Join on TestFlight</strong></a></p>
+  <p lang="es"><a class="magaza basvur" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>Unirme en TestFlight</strong></a></p>
+  <p lang="pt"><a class="magaza basvur" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>Entrar pelo TestFlight</strong></a></p>
+  <p lang="fr"><a class="magaza basvur" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>Rejoindre sur TestFlight</strong></a></p>
+  <p lang="ja"><a class="magaza basvur" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>TestFlightで参加</strong></a></p>
+  <p lang="ko"><a class="magaza basvur" href="https://testflight.apple.com/join/dPgdEWYR" rel="noopener"><strong>TestFlight로 참여</strong></a></p>
 
   <p class="not" lang="tr">Beta hediyesi: oyunda ana menünün sağ üstündeki KUPON'a <b>IAMRIDER20</b> yaz, 20.000 Coin kazan.</p>
   <p class="not" lang="en">Beta gift: tap COUPON at the top right of the main menu and enter <b>IAMRIDER20</b> for 20,000 Coins.</p>
+  <p class="not" lang="es">Regalo de la beta: pulsa CUPÓN arriba a la derecha del menú principal, escribe <b>IAMRIDER20</b> y consigue 20.000 Coins.</p>
+  <p class="not" lang="pt">Presente da beta: toque em CUPOM no canto superior direito do menu principal, digite <b>IAMRIDER20</b> e ganhe 20.000 Coins.</p>
+  <p class="not" lang="fr">Cadeau bêta : touche COUPON en haut à droite du menu principal, saisis <b>IAMRIDER20</b> et reçois 20 000 Coins.</p>
+  <p class="not" lang="ja">ベータ特典：メインメニュー右上の「COUPON」で <b>IAMRIDER20</b> を入力すると 20,000 Coins がもらえます。</p>
+  <p class="not" lang="ko">베타 선물: 메인 메뉴 오른쪽 위의 COUPON을 눌러 <b>IAMRIDER20</b>을 입력하면 20,000 Coins를 드려요.</p>
 </section>
 </main>
 
@@ -81,24 +157,22 @@
   <nav>
     <a href="../gizlilik/#tr" lang="tr">Gizlilik politikası</a>
     <a href="../gizlilik/#en" lang="en">Privacy policy</a>
+    <a href="../gizlilik/#en" lang="es">Política de privacidad (en inglés)</a>
+    <a href="../gizlilik/#en" lang="pt">Política de privacidade (em inglês)</a>
+    <a href="../gizlilik/#en" lang="fr">Politique de confidentialité (en anglais)</a>
+    <a href="../gizlilik/#en" lang="ja">プライバシーポリシー（英語）</a>
+    <a href="../gizlilik/#en" lang="ko">개인정보 처리방침 (영어)</a>
   </nav>
 </footer>
 
 <script>
 (function () {
-  var dugmeler = document.querySelectorAll("[data-dil]");
-  function sec(dil) {
-    document.documentElement.lang = dil;
-    dugmeler.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-dil") === dil)); });
-  }
-  dugmeler.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var dil = b.getAttribute("data-dil");
-      sec(dil);
-      history.replaceState(null, "", "?lang=" + dil);
-    });
+  var secim = document.querySelector("select.dil");
+  secim.value = document.documentElement.lang;
+  secim.addEventListener("change", function () {
+    document.documentElement.lang = secim.value;
+    history.replaceState(null, "", "?lang=" + secim.value);
   });
-  sec(document.documentElement.lang);
 })();
 </script>
 </body>
